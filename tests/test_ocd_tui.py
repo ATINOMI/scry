@@ -366,7 +366,7 @@ class Interactions(unittest.IsolatedAsyncioTestCase):
             self.assertGreaterEqual(len(rows), 3)
             self.assertIn("Stopped early, saved", self.app._status[0])
             self.assertTrue(out_csv.with_suffix(".html").is_file())
-            self.assertEqual(self.app.wave_path, out_csv.with_suffix(".html"))
+            self.assertTrue(self.app.wave_path.samefile(out_csv.with_suffix(".html")))
             self.assertIn("dashboard.grid[0][2]", self.app.history)
             self.assertFalse(self.app.session.cancel.is_set())
 
