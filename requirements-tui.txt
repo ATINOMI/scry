@@ -1,0 +1,3 @@
+# Optional Textual workbench and its tests
+textual==8.2.8
+rich==15.0.0

@@ -1,0 +1,29 @@
+[build-system]
+requires = ["hatchling>=1.26,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "scry-mcu"
+version = "0.1.0"
+description = "Inspect and record Cortex-M variables from a Windows terminal"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "THIRD_PARTY.md"]
+requires-python = ">=3.9"
+dependencies = ["textual==8.2.8", "rich==15.0.0"]
+
+[project.urls]
+Repository = "https://github.com/ATINOMI/scry"
+
+[project.scripts]
+scry = "scry.__main__:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["scry"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"src" = "scry/src"
+"tools/ocd_tui.py" = "scry/tools/ocd_tui.py"
+
+[tool.hatch.build.targets.sdist]
+include = ["/scry", "/src", "/tools/ocd_tui.py", "/examples/motor.c", "/README.md", "/THIRD_PARTY.md", "/LICENSE", "/pyproject.toml"]
